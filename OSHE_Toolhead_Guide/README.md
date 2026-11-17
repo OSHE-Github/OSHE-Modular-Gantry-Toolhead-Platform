@@ -188,6 +188,92 @@ After swapping toolheads, check that the mounting bolt is secure and the toolhea
 
 Before normal operation, restore power and perform a controlled movement test at reduced speed to confirm that the installed toolhead functions correctly.
 
+## Mainsail and Klipper Operation
+
+The Modular Gantry Toolhead Platform uses Klipper firmware and the Mainsail web interface to control machine movement and toolhead operations. Different toolheads can use their own G-code macros while sharing the existing gantry and control board.
+
+### Accessing the Configuration
+
+1. Open the machine's Mainsail interface using its local network address.
+2. Navigate to **Machine → Config Files**.
+3. Open `printer.cfg` to view the machine configuration and available macros.
+4. Save a backup before making any configuration changes.
+5. Only change settings that have been verified for the installed toolhead.
+
+The original Pick-and-Place configuration should remain unchanged when adding new toolhead functions.
+
+### Selecting and Operating a Toolhead
+
+1. Install the desired toolhead using the one-bolt swapping procedure described earlier.
+2. Verify that the toolhead is securely mounted and any electrical connections are correct.
+3. Restore power and home the machine using the existing Klipper homing procedure.
+4. Check the working area, toolhead clearance, and any required positional offsets.
+5. Select the appropriate G-code macro through Mainsail.
+6. Perform an initial test at reduced speed before normal operation.
+
+### Pen Plotter Operation
+
+The pen plotter uses several macros defined in `printer.cfg`.
+
+| Macro | Function |
+|---|---|
+| `PEN_LOAD` | Moves to the pen loading position |
+| `PLOTTER_TEST` | Draws a square with diagonal lines |
+| `PLOTTER_TEST_2` | Draws a more complex geometric pattern |
+| `DRAW_LOGO` | Draws the OSHE gear and Michigan Tech text |
+
+The pen plotter settings are located in the `PEN_LOAD` section:
+
+| Parameter | Current value |
+|---|---|
+| `variable_contact_z` | 60.0 mm |
+| `variable_pen_lift` | 3.0 mm |
+| `variable_paper_thickness` | 0.1 mm |
+
+These values determine the pen's drawing and lifting heights. The current plotter macros use increasing Z values to move the pen toward the work surface.
+
+**Loading the pen:**
+
+1. Home all axes.
+2. Confirm the configured loading position and Z height are safe.
+3. Run `PEN_LOAD` from Mainsail.
+4. Once movement has finished, disconnect gantry power before manually installing the pen against the bare staging plate.
+5. Restore power and rehome the machine before plotting.
+
+**Testing the pen plotter:**
+
+After checking the pen heights and drawing boundaries, the following commands can be used in the Mainsail console:
+
+- `PLOTTER_TEST SPEED=1200`
+- `PLOTTER_TEST_2 SPEED=1200`
+- `DRAW_LOGO SPEED=1200 LIFT=3`
+
+The `SPEED` parameter controls drawing speed in mm/min. The `LIFT` parameter changes the pen lift distance for `DRAW_LOGO`.
+
+The two plotter test macros currently use drawing coordinates between X155–200 mm and Y222–337 mm. These coordinates are defined directly within the macros and must be checked against the physical workpiece before operation.
+
+### Pick-and-Place Operation
+
+The existing PnP configuration contains macros for component pickup, placement, feeder operation, and solenoid valve control.
+
+These functions are separate from the pen plotter operation and should remain unchanged when adding new toolheads.
+
+Some PnP macros in the reference configuration still require validation before operation. They should not be assumed ready for use solely because they appear in Mainsail.
+
+### Vision Homing
+
+The configuration also includes `VISION_HOME`, which uses the existing PnP vision system to reference the gantry against a datum.
+
+This function relies on an external vision calibration script and the Klipper `gcode_shell_command` extension. These components must be installed and configured correctly before the macro can operate.
+
+Vision homing should be treated as a separate reference procedure and not used to overwrite individual toolhead calibration measurements.
+
+### Configuration Considerations
+
+Different toolheads may require different operating heights, drawing boundaries, electrical outputs, and positioning corrections. These should be checked whenever a toolhead is installed.
+
+New toolhead macros should be kept separate from the existing Pick-and-Place functions wherever possible. This allows additional toolheads to be developed without unnecessarily changing the original machine operation.
+
 ## Clearance and Toolhead Movement
 
 When designing a custom toolhead, enough clearance must be maintained between the toolhead and the surrounding machine components. The toolhead should be checked throughout the full range of gantry and Z-axis movement to make sure it does not collide with the frame, work surface, wiring, or other machine components.
