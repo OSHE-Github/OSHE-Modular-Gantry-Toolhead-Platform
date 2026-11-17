@@ -116,11 +116,11 @@ The following hardware is used to assemble the existing mechanical interface. Th
 | Hardware | Application | Specification |
 |---|---|---|
 | M2 screws | Attach the Interface Plate to the Z-axis rail | Four screws; use the existing Pick-and-Place mounting arrangement |
-| M3 screws | Attach the Toolhead Template to the Interface Plate | Approximately 15 mm overall length |
+| M3 bolt | Secures the friction-fit Toolhead Template to the Interface Plate | One M3 retaining bolt, approximately 15 mm overall length, threaded into the M3 heat-set insert |
 | M3 screws | Secure the pen holder in the example toolhead | Approximately 23 mm overall length |
 | M3 heat-set inserts | Provide threaded mounting points in the printed parts | Approximately 4.55 mm outside diameter × 5.7 mm length |
 
-The M3 screws use an Allen (hex) drive. Screw lengths and insert dimensions are based on the current design and should be verified against the hardware being used before manufacturing. Other toolheads may require different screw lengths depending on their geometry, provided the mounting interface remains compatible.
+The friction fit aligns and seats each interchangeable toolhead; a single M3 retaining bolt threads into the Interface Plate's heat-set insert to hold the toolhead in place. The M3 fasteners use an Allen (hex) drive. Screw lengths and insert dimensions are based on the current design and should be verified against the hardware being used before manufacturing. Other toolheads may require different screw lengths depending on their geometry, provided the mounting interface remains compatible.
 
 ## Designing a Custom Toolhead
 
@@ -159,6 +159,34 @@ Apply the measured corrections during a controlled positioning test. The replace
 Document the final X, Y, and Z calibration values for each toolhead, along with the measurement conditions and observed positioning variation.
 
 All calibration procedures should initially be performed at reduced movement speeds with sufficient clearance to prevent collisions.
+
+## Installing and Swapping Toolheads
+
+The Modular Gantry Toolhead Platform uses a friction-fit mounting interface secured by a single M3 bolt threaded into a heat-set insert. This allows toolheads to be exchanged without removing the main mounting interface from the gantry.
+
+For example, the existing Pick-and-Place through-motor mount can be removed and replaced with the pen plotter toolhead using the same mounting arrangement.
+
+### Removing a Toolhead
+
+1. Stop the machine and position the gantry where the toolhead can be accessed safely.
+2. Disconnect power before handling any electrical connections.
+3. Disconnect any wiring attached to the toolhead, if applicable.
+4. Support the toolhead and remove the single M3 retaining bolt.
+5. Carefully separate the toolhead from the friction-fit mounting interface.
+
+### Installing a New Toolhead
+
+1. Align the replacement toolhead with the mounting interface.
+2. Fit the toolhead into place, ensuring the friction-fit surfaces are fully seated.
+3. Install and tighten the single M3 retaining bolt into the heat-set insert.
+4. Check that the toolhead is secure and has no noticeable movement within the mount.
+5. Connect any required electrical wiring, if applicable, while power remains disconnected.
+
+### Verification
+
+After swapping toolheads, check that the mounting bolt is secure and the toolhead has sufficient clearance for operation. Verify any required positional offsets using the calibration procedure described earlier.
+
+Before normal operation, restore power and perform a controlled movement test at reduced speed to confirm that the installed toolhead functions correctly.
 
 ## Clearance and Toolhead Movement
 
